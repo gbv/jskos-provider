@@ -1,5 +1,3 @@
-# This workflow will release a package at npmjs and at GitHub releases
-
 name: Release
 
 on:
@@ -22,30 +20,7 @@ jobs:
     - name: Install and build
       run: |
         npm ci
-        npm run build
     - name: Publish to npm
       run: npm publish --access=public
       env:
         NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-  github:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: 20.x
-    - name: Install, build, and pack
-      run: |
-        npm ci
-        npm run build
-        npm pack
-    - run: |
-        echo "ARTIFACT_NAME=$(ls cocoda-sdk-*.tgz)" >> $GITHUB_ENV
-    - name: Create GitHub release
-      uses: softprops/action-gh-release@v2
-      with:
-        name: cocoda-sdk ${{ github.ref_name }}
-        body: TODO
-        draft: true
-        prerelease: false
-        files: ${{ env.ARTIFACT_NAME }}
