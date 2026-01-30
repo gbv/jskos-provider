@@ -4,9 +4,9 @@
 
 This has been split from cocoda-sdk.
 
-[![Test and build](https://github.com/gbv/jskos-provider/actions/workflows/test-and-build.yml/badge.svg)](https://github.com/gbv/jskos-provider/actions/workflows/test-and-build.yml)
-[![GitHub package version](https://img.shields.io/github/package-json/v/gbv/jskos-provider.svg?label=version)](https://github.com/gbv/jskos-provider)
-[![NPM package name](https://img.shields.io/badge/npm-cocoda--sdk-blue.svg)](https://www.npmjs.com/package/jskos-provider)
+[![Test and build](https://github.com/gbv/jskos-providers/actions/workflows/test-and-build.yml/badge.svg)](https://github.com/gbv/jskos-providers/actions/workflows/test-and-build.yml)
+[![GitHub package version](https://img.shields.io/github/package-json/v/gbv/jskos-providers.svg?label=version)](https://github.com/gbv/jskos-providers)
+[![NPM package name](https://img.shields.io/badge/npm-cocoda--sdk-blue.svg)](https://www.npmjs.com/package/jskos-providers)
 [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg)](https://github.com/RichardLitt/standard-readme)
 
 > Access [JSKOS] data with a uniform API
@@ -22,7 +22,7 @@ This has been split from cocoda-sdk.
   - [Multiple Instances](#multiple-instances)
   - [Authenticated Requests](#authenticated-requests)
 - [Methods](#methods)
-  - [Methods for jskos-provider instance](#methods-for-jskos-provider-instance)
+  - [Methods for jskos-providers instance](#methods-for-jskos-providers-instance)
   - [Registry Methods - General](#registry-methods---general)
   - [Registry Methods - Concept Schemes](#registry-methods---concept-schemes)
   - [Registry Methods - Concepts](#registry-methods---concepts)
@@ -72,7 +72,7 @@ Values set earlier in these steps will never be overwritten by later steps. That
 If you only have a single registry you want to access, you can initialize it as follows:
 
 ```js
-import { cdk, LocalMappingsProvider } from "jskos-provider"
+import { cdk, LocalMappingsProvider } from "jskos-providers"
 // Local mappings are not included by default
 cdk.addProvider(LocalMappingsProvider)
 const registry = cdk.initializeRegistry({
@@ -88,7 +88,7 @@ registry.getMappings()
 
 Providers allow access to different types of APIs.
 
-The following providers are offered in jskos-provider by default:
+The following providers are offered in jskos-providers by default:
 - `Base` - the base provider that all other providers have to inherit from
 - `ConceptApi` - access to concept schemes and concepts via JSKOS API ([jskos-server] and compatible implementations)
 - `MappingsApi` - access to concordances, mappings, and annotations via [jskos-server]
@@ -111,20 +111,20 @@ The following providers are also exported, but have to be added via `cdk.addProv
 To add a provider, append `Provider` to its name and import it together with `cdk`:
 
 ```js
-import { cdk, LocApiProvider } from "jskos-provider"
+import { cdk, LocApiProvider } from "jskos-providers"
 cdk.addProvider(LocApiProvider)
 ```
 
 Note that in the browser bundle, all providers listed above are included and do not have to be added separately.
 
-Please refer to each provider's documentation for how exactly to configure that provider: [Documentation](https://gbv.github.io/jskos-provider/)
+Please refer to each provider's documentation for how exactly to configure that provider: [Documentation](https://gbv.github.io/jskos-providers/)
 
 #### Custom providers
 
 It is also possible to add custom providers that inherit from BaseProvider:
 
 ```js
-import { BaseProvider } from "jskos-provider"
+import { BaseProvider } from "jskos-providers"
 
 export class CustomProvider extends BaseProvider {
   static providerName = "Dummy" 
@@ -138,11 +138,11 @@ export class CustomProvider extends BaseProvider {
 }
 ```
 
-See [`examples/custom-provider.js`](https://github.com/gbv/jskos-provider/blob/main/examples/custom-provider.js) for an extended example.
+See [`examples/custom-provider.js`](https://github.com/gbv/jskos-providers/blob/main/examples/custom-provider.js) for an extended example.
 
 
 ### Authenticated Requests
-The following is a barebones example on how to use jskos-provider together with [`login-client`](https://github.com/gbv/login-client).
+The following is a barebones example on how to use jskos-providers together with [`login-client`](https://github.com/gbv/login-client).
 
 Prerequisites:
 - A local instance of [Login Server](https://github.com/gbv/login-server) running on `localhost:3004`
@@ -165,9 +165,9 @@ See also the code comments inside the example.
     <title>Test</title>
 </head>
 <body>
-<!-- login-client, jskos-provider -->
+<!-- login-client, jskos-providers -->
 <script src="https://cdn.jsdelivr.net/npm/gbv-login-client@0"></script>
-<script src="https://cdn.jsdelivr.net/npm/jskos-provider@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jskos-providers@2"></script>
 <script>
 // Initialize mapping registry at localhost:3000
 const registry = CDK.cdk.initializeRegistry({
@@ -225,154 +225,154 @@ Note that for a real application, there are more things necessary:
 You can find more in-depth examples here:
 - The [Vuex store module for authentication in Cocoda](https://github.com/gbv/cocoda/blob/dev/src/store/modules/auth.js).
   - Even if you're not using Vue.js, this can be helpful.
-  - Cocoda is using jskos-provider extensively, so other parts of the code might also be helpful. It has gotten pretty big and complex though.
+  - Cocoda is using jskos-providers extensively, so other parts of the code might also be helpful. It has gotten pretty big and complex though.
 - The [API page of Login Server](https://github.com/gbv/login-server/blob/main/views/api.ejs). This is merely an example on how to use `login-client`.
 
 ## Methods
 
-A jskos-provider instance itself offers only a handful of methods. The actual access to APIs happens through [registries](#registries). The following list of methods assume either an instance of jskos-provider (`cdk.someMethod`) or an initialized registry (`registry.someMethod`). Documentation for registry methods is on a per-provider basis. While the API should be the same for a particular methods across providers, the details on how to use it might differ.
+A jskos-providers instance itself offers only a handful of methods. The actual access to APIs happens through [registries](#registries). The following list of methods assume either an instance of jskos-providers (`cdk.someMethod`) or an initialized registry (`registry.someMethod`). Documentation for registry methods is on a per-provider basis. While the API should be the same for a particular methods across providers, the details on how to use it might differ.
 
 ### Registry Methods - General
 
 #### `registry.init`
-- [BaseProvider - init](https://gbv.github.io/jskos-provider/BaseProvider.html#init)
+- [BaseProvider - init](https://gbv.github.io/jskos-providers/BaseProvider.html#init)
 
 #### `registry.isAuthorizedFor`
-- [BaseProvider - isAuthorizedFor](https://gbv.github.io/jskos-provider/BaseProvider.html#isAuthorizedFor)
+- [BaseProvider - isAuthorizedFor](https://gbv.github.io/jskos-providers/BaseProvider.html#isAuthorizedFor)
 
 #### `registry.supportsScheme`
-- [BaseProvider - supportsScheme](https://gbv.github.io/jskos-provider/BaseProvider.html#supportsScheme)
-- [LabelSearchSuggestionProvider - supportsScheme](https://gbv.github.io/jskos-provider/LabelSearchSuggestionProvider.html#supportsScheme)
+- [BaseProvider - supportsScheme](https://gbv.github.io/jskos-providers/BaseProvider.html#supportsScheme)
+- [LabelSearchSuggestionProvider - supportsScheme](https://gbv.github.io/jskos-providers/LabelSearchSuggestionProvider.html#supportsScheme)
 
 #### `registry.setAuth`
-- [BaseProvider - setAuth](https://gbv.github.io/jskos-provider/BaseProvider.html#setAuth)
+- [BaseProvider - setAuth](https://gbv.github.io/jskos-providers/BaseProvider.html#setAuth)
 
 #### `registry.setRetryConfig`
-- [BaseProvider - setRetryConfig](https://gbv.github.io/jskos-provider/BaseProvider.html#setRetryConfig)
+- [BaseProvider - setRetryConfig](https://gbv.github.io/jskos-providers/BaseProvider.html#setRetryConfig)
 
 #### `registry.getCancelTokenSource`
-- [BaseProvider - getCancelTokenSource](https://gbv.github.io/jskos-provider/BaseProvider.html#getCancelTokenSource)
+- [BaseProvider - getCancelTokenSource](https://gbv.github.io/jskos-providers/BaseProvider.html#getCancelTokenSource)
 
 ### Registry Methods - Concept Schemes
 
 #### `registry.getSchemes`
-- [ConceptApiProvider - getSchemes](https://gbv.github.io/jskos-provider/ConceptApiProvider.html#getSchemes)
-- [SkosmosApiProvider - getSchemes](https://gbv.github.io/jskos-provider/SkosmosApiProvider.html#getSchemes)
+- [ConceptApiProvider - getSchemes](https://gbv.github.io/jskos-providers/ConceptApiProvider.html#getSchemes)
+- [SkosmosApiProvider - getSchemes](https://gbv.github.io/jskos-providers/SkosmosApiProvider.html#getSchemes)
 
 #### `registry.vocSearch`
-- [ConceptApiProvider - vocSearch](https://gbv.github.io/jskos-provider/ConceptApiProvider.html#vocSearch)
+- [ConceptApiProvider - vocSearch](https://gbv.github.io/jskos-providers/ConceptApiProvider.html#vocSearch)
 
 #### `registry.vocSuggest`
-- [ConceptApiProvider - vocSuggest](https://gbv.github.io/jskos-provider/ConceptApiProvider.html#vocSuggest)
+- [ConceptApiProvider - vocSuggest](https://gbv.github.io/jskos-providers/ConceptApiProvider.html#vocSuggest)
 
 ### Registry Methods - Concepts
 
 #### `registry.getTop`
-- [ConceptApiProvider - getTop](https://gbv.github.io/jskos-provider/ConceptApiProvider.html#getTop)
+- [ConceptApiProvider - getTop](https://gbv.github.io/jskos-providers/ConceptApiProvider.html#getTop)
 
 #### `registry.getConcepts`
-- [ConceptApiProvider - getConcepts](https://gbv.github.io/jskos-provider/ConceptApiProvider.html#getConcepts)
-- [SkosmosApiProvider - getConcepts](https://gbv.github.io/jskos-provider/SkosmosApiProvider.html#getConcepts)
+- [ConceptApiProvider - getConcepts](https://gbv.github.io/jskos-providers/ConceptApiProvider.html#getConcepts)
+- [SkosmosApiProvider - getConcepts](https://gbv.github.io/jskos-providers/SkosmosApiProvider.html#getConcepts)
 
 #### `registry.getNarrower`
-- [ConceptApiProvider - getNarrower](https://gbv.github.io/jskos-provider/ConceptApiProvider.html#getNarrower)
-- [SkosmosApiProvider - getNarrower](https://gbv.github.io/jskos-provider/SkosmosApiProvider.html#getNarrower)
+- [ConceptApiProvider - getNarrower](https://gbv.github.io/jskos-providers/ConceptApiProvider.html#getNarrower)
+- [SkosmosApiProvider - getNarrower](https://gbv.github.io/jskos-providers/SkosmosApiProvider.html#getNarrower)
 
 #### `registry.getAncestors`
-- [ConceptApiProvider - getAncestors](https://gbv.github.io/jskos-provider/ConceptApiProvider.html#getAncestors)
-- [SkosmosApiProvider - getAncestors](https://gbv.github.io/jskos-provider/SkosmosApiProvider.html#getAncestors)
+- [ConceptApiProvider - getAncestors](https://gbv.github.io/jskos-providers/ConceptApiProvider.html#getAncestors)
+- [SkosmosApiProvider - getAncestors](https://gbv.github.io/jskos-providers/SkosmosApiProvider.html#getAncestors)
 
 #### `registry.search`
-- [ConceptApiProvider - search](https://gbv.github.io/jskos-provider/ConceptApiProvider.html#search)
-- [SkosmosApiProvider - search](https://gbv.github.io/jskos-provider/SkosmosApiProvider.html#search)
+- [ConceptApiProvider - search](https://gbv.github.io/jskos-providers/ConceptApiProvider.html#search)
+- [SkosmosApiProvider - search](https://gbv.github.io/jskos-providers/SkosmosApiProvider.html#search)
 
 #### `registry.suggest`
-- [ConceptApiProvider - suggest](https://gbv.github.io/jskos-provider/ConceptApiProvider.html#suggest)
-- [SkosmosApiProvider - suggest](https://gbv.github.io/jskos-provider/SkosmosApiProvider.html#suggest)
+- [ConceptApiProvider - suggest](https://gbv.github.io/jskos-providers/ConceptApiProvider.html#suggest)
+- [SkosmosApiProvider - suggest](https://gbv.github.io/jskos-providers/SkosmosApiProvider.html#suggest)
 
 ### Registry Methods - Concordances
 
 #### `registry.getConcordances`
-- [MappingsApiProvider - getConcordances](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#getConcordances)
+- [MappingsApiProvider - getConcordances](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#getConcordances)
 
 #### `registry.postConcordance`
-- [MappingsApiProvider - postConcordance](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#postConcordance)
+- [MappingsApiProvider - postConcordance](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#postConcordance)
 
 #### `registry.putConcordance`
-- [MappingsApiProvider - putConcordance](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#putConcordance)
+- [MappingsApiProvider - putConcordance](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#putConcordance)
 
 #### `registry.patchConcordance`
-- [MappingsApiProvider - patchConcordance](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#patchConcordance)
+- [MappingsApiProvider - patchConcordance](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#patchConcordance)
 
 #### `registry.deleteConcordance`
-- [MappingsApiProvider - deleteConcordance](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#deleteConcordance)
+- [MappingsApiProvider - deleteConcordance](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#deleteConcordance)
 
 ### Registry Methods - Mappings
 
 #### `registry.getMappings`
-- [MappingsApiProvider - getMappings](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#getMappings)
-- [LocalMappingsProvider - getMappings](https://gbv.github.io/jskos-provider/LocalMappingsProvider.html#getMappings)
-- [ReconciliationApiProvider - getMappings](https://gbv.github.io/jskos-provider/ReconciliationApiProvider.html#getMappings)
-- [LabelSearchSuggestionProvider - getMappings](https://gbv.github.io/jskos-provider/LabelSearchSuggestionProvider.html#getMappings)
-- [OccurrencesApiProvider - getMappings](https://gbv.github.io/jskos-provider/OccurrencesApiProvider.html#getMappings)
+- [MappingsApiProvider - getMappings](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#getMappings)
+- [LocalMappingsProvider - getMappings](https://gbv.github.io/jskos-providers/LocalMappingsProvider.html#getMappings)
+- [ReconciliationApiProvider - getMappings](https://gbv.github.io/jskos-providers/ReconciliationApiProvider.html#getMappings)
+- [LabelSearchSuggestionProvider - getMappings](https://gbv.github.io/jskos-providers/LabelSearchSuggestionProvider.html#getMappings)
+- [OccurrencesApiProvider - getMappings](https://gbv.github.io/jskos-providers/OccurrencesApiProvider.html#getMappings)
 
 #### `registry.getMapping`
-- [MappingsApiProvider - getMapping](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#getMapping)
-- [LocalMappingsProvider - getMapping](https://gbv.github.io/jskos-provider/LocalMappingsProvider.html#getMapping)
+- [MappingsApiProvider - getMapping](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#getMapping)
+- [LocalMappingsProvider - getMapping](https://gbv.github.io/jskos-providers/LocalMappingsProvider.html#getMapping)
 
 #### `registry.postMapping`
-- [MappingsApiProvider - postMapping](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#postMapping)
-- [LocalMappingsProvider - postMapping](https://gbv.github.io/jskos-provider/LocalMappingsProvider.html#postMapping)
+- [MappingsApiProvider - postMapping](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#postMapping)
+- [LocalMappingsProvider - postMapping](https://gbv.github.io/jskos-providers/LocalMappingsProvider.html#postMapping)
 
 #### `registry.postMappings`
-- [BaseProvider - postMappings](https://gbv.github.io/jskos-provider/BaseProvider.html#postMappings)
+- [BaseProvider - postMappings](https://gbv.github.io/jskos-providers/BaseProvider.html#postMappings)
 
 #### `registry.putMapping`
-- [MappingsApiProvider - putMapping](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#putMapping)
-- [LocalMappingsProvider - putMapping](https://gbv.github.io/jskos-provider/LocalMappingsProvider.html#putMapping)
+- [MappingsApiProvider - putMapping](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#putMapping)
+- [LocalMappingsProvider - putMapping](https://gbv.github.io/jskos-providers/LocalMappingsProvider.html#putMapping)
 
 #### `registry.patchMapping`
-- [MappingsApiProvider - patchMapping](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#patchMapping)
-- [LocalMappingsProvider - patchMapping](https://gbv.github.io/jskos-provider/LocalMappingsProvider.html#patchMapping)
+- [MappingsApiProvider - patchMapping](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#patchMapping)
+- [LocalMappingsProvider - patchMapping](https://gbv.github.io/jskos-providers/LocalMappingsProvider.html#patchMapping)
 
 #### `registry.deleteMapping`
-- [MappingsApiProvider - deleteMapping](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#deleteMapping)
-- [LocalMappingsProvider - deleteMapping](https://gbv.github.io/jskos-provider/LocalMappingsProvider.html#deleteMapping)
+- [MappingsApiProvider - deleteMapping](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#deleteMapping)
+- [LocalMappingsProvider - deleteMapping](https://gbv.github.io/jskos-providers/LocalMappingsProvider.html#deleteMapping)
 
 #### `registry.deleteMappings`
-- [BaseProvider - deleteMappings](https://gbv.github.io/jskos-provider/BaseProvider.html#deleteMappings)
+- [BaseProvider - deleteMappings](https://gbv.github.io/jskos-providers/BaseProvider.html#deleteMappings)
 
 ### Registry Methods - Annotations
 
 #### `registry.getAnnotations`
-- [MappingsApiProvider - getAnnotations](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#getAnnotations)
+- [MappingsApiProvider - getAnnotations](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#getAnnotations)
 
 #### `registry.postAnnotation`
-- [MappingsApiProvider - postAnnotation](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#postAnnotation)
+- [MappingsApiProvider - postAnnotation](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#postAnnotation)
 
 #### `registry.putAnnotation`
-- [MappingsApiProvider - putAnnotation](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#putAnnotation)
+- [MappingsApiProvider - putAnnotation](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#putAnnotation)
 
 #### `registry.patchAnnotation`
-- [MappingsApiProvider - patchAnnotation](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#patchAnnotation)
+- [MappingsApiProvider - patchAnnotation](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#patchAnnotation)
 
 #### `registry.deleteAnnotation`
-- [MappingsApiProvider - deleteAnnotation](https://gbv.github.io/jskos-provider/MappingsApiProvider.html#deleteAnnotation)
+- [MappingsApiProvider - deleteAnnotation](https://gbv.github.io/jskos-providers/MappingsApiProvider.html#deleteAnnotation)
 
 ### Registry Methods - Various
 
 #### `registry.getOccurrences`
-- [OccurrencesApiProvider - getOccurrences](https://gbv.github.io/jskos-provider/OccurrencesApiProvider.html#getOccurrences)
+- [OccurrencesApiProvider - getOccurrences](https://gbv.github.io/jskos-providers/OccurrencesApiProvider.html#getOccurrences)
 
 #### `registry.getTypes`
-- [ConceptApiProvider - getTypes](https://gbv.github.io/jskos-provider/ConceptApiProvider.html#getTypes)
-- [SkosmosApiProvider - getTypes](https://gbv.github.io/jskos-provider/SkosmosApiProvider.html#getTypes)
+- [ConceptApiProvider - getTypes](https://gbv.github.io/jskos-providers/ConceptApiProvider.html#getTypes)
+- [SkosmosApiProvider - getTypes](https://gbv.github.io/jskos-providers/SkosmosApiProvider.html#getTypes)
 
 ## Errors
 jskos-providers defines some custom errors.
 
 ```js
-import { errors } from "jskos-provider"
+import { errors } from "jskos-providers"
 ```
 
 The following errors are defined:
@@ -386,7 +386,7 @@ The following errors are defined:
 - `InvalidRequestError` - the request was invalid
 - `MissingApiUrlError` - the API URL necessary to make this request is not defined on the registry
 
-For details about the errors, refer to the [documentation](https://gbv.github.io/jskos-provider/index.html).
+For details about the errors, refer to the [documentation](https://gbv.github.io/jskos-providers/index.html).
 
 ## Maintainers
 

@@ -1,5 +1,5 @@
 {
-  "name": "jskos-provider",
+  "name": "jskos-providers",
   "version": "0.1.0",
   "description": "Access JSKOS data via uniform library API",
   "type": "module",
@@ -29,14 +29,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gbv/jskos-provider.git"
+    "url": "git+https://github.com/gbv/jskos-providers.git"
   },
   "author": "Jakob Voß",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/gbv/jskos-provider/issues"
+    "url": "https://github.com/gbv/jskos-providers/issues"
   },
-  "homepage": "https://github.com/gbv/jskos-provider#readme",
+  "homepage": "https://github.com/gbv/jskos-providers#readme",
   "devDependencies": {
     "axios-mock-adapter": "^2.1.0",
     "clean-jsdoc-theme": "^4.3.0",
