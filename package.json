@@ -10,7 +10,7 @@
     "providers"
   ],
   "scripts": {
-    "test": "mocha --recursive",
+    "test": "vitest run",
     "lint": "eslint",
     "fix": "eslint --fix",
     "lint-staged": "lint-staged",
@@ -47,7 +47,7 @@
     "jsdoc": "^4.0.4",
     "license-checker": "^25.0.1",
     "lint-staged": "^16.2.7",
-    "mocha": "^11.0.1",
+    "vitest": "^4.0.18",
     "yesno": "^0.4.0"
   },
   "dependencies": {

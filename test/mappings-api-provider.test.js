@@ -30,7 +30,7 @@ describe("MappingsApiProvider", () => {
     })
   })
 
-  it("should perform requesting mappings correctly", (done) => {
+  it("should perform requesting mappings correctly", async () => {
     const requestConfig = {
       from: "testFrom",
       fromScheme: "testFromScheme",
@@ -45,13 +45,12 @@ describe("MappingsApiProvider", () => {
       assert.equal(config.params.to, requestConfig.to.uri)
       assert.equal(config.params.toScheme, requestConfig.toScheme.uri)
 
-      done()
       return [200, []]
     })
-    registry.getMappings(requestConfig)
+    await registry.getMappings(requestConfig)
   })
 
-  it("should perform requesting a single mapping correctly", (done) => {
+  it("should perform requesting a single mapping correctly", async () => {
     const mapping = {
       uri: `${api.mappings}/123`,
     }
@@ -59,17 +58,16 @@ describe("MappingsApiProvider", () => {
     mock.onGet().reply(config => {
       assert.equal(config.url, mapping.uri)
 
-      done()
       return [200, {}]
     })
-    registry.getMapping({ mapping })
+    await registry.getMapping({ mapping })
   })
 
   it("should throw an error when calling getMapping without mapping", async () => {
     let wasError = false
     try {
       await registry.getMapping()
-    } catch(error) {
+    } catch (error) {
       wasError = true
       assert(error instanceof errors.InvalidOrMissingParameterError)
     }
@@ -80,27 +78,26 @@ describe("MappingsApiProvider", () => {
     let wasError = false
     try {
       await registry.getMapping({ mapping: {} })
-    } catch(error) {
+    } catch (error) {
       wasError = true
       assert(error instanceof errors.InvalidOrMissingParameterError)
     }
     assert(wasError)
   })
 
-  it("should perform posting a mapping correctly", (done) => {
+  it("should perform posting a mapping correctly", async () => {
     const mappingToPost = {}
     const mapping = jskos.addMappingIdentifiers(mappingToPost)
     mock.onPost().reply(config => {
       assert.equal(config.url, api.mappings)
       assert.deepEqual(JSON.parse(config.data), mapping)
 
-      done()
       return [200, {}]
     })
-    registry.postMapping({ mapping })
+    await registry.postMapping({ mapping })
   })
 
-  it("should perform posting multiple mappings correctly", (done) => {
+  it("should perform posting multiple mappings correctly", async () => {
     const mappings = [
       {
         uri: "test:/mappings/1",
@@ -116,30 +113,25 @@ describe("MappingsApiProvider", () => {
       const index = mappings.findIndex(mapping => mapping.uri === JSON.parse(config.data).uri)
       assert.ok(index !== -1 && !postedIndexes.includes(index))
       postedIndexes.push(index)
-      if (postedIndexes.length === mappings.length) {
-        done()
-      }
 
       return [200, {}]
     })
-    registry.postMappings({ mappings })
+    await registry.postMappings({ mappings })
+    assert.equal(postedIndexes.length, mappings.length)
   })
 
-  it("should perform deleting a mapping correctly", (done) => {
+  it("should perform deleting a mapping correctly", async () => {
     const mapping = {
       uri: "test:/mappings/1",
     }
     mock.onDelete().reply(config => {
       assert.equal(config.url, mapping.uri)
-      done()
       return [204]
     })
-    registry.deleteMapping({ mapping }).catch(error => {
-      console.log(error)
-    })
+    await registry.deleteMapping({ mapping })
   })
 
-  it("should perform deleting multiple mappings correctly", (done) => {
+  it("should perform deleting multiple mappings correctly", async () => {
     const mappings = [
       {
         uri: "test:/mappings/1",
@@ -154,19 +146,17 @@ describe("MappingsApiProvider", () => {
       const index = mappings.findIndex(mapping => mapping.uri === config.url)
       assert.ok(index !== -1 && !deletedIndexes.includes(index))
       deletedIndexes.push(index)
-      if (deletedIndexes.length === mappings.length) {
-        done()
-      }
       return [204]
     })
-    registry.deleteMappings({ mappings })
+    await registry.deleteMappings({ mappings })
+    assert.equal(deletedIndexes.length, mappings.length)
   })
 
   it("should throw an error when calling postMapping without mapping", async () => {
     let wasError = false
     try {
       await registry.postMapping()
-    } catch(error) {
+    } catch (error) {
       wasError = true
       assert(error instanceof errors.InvalidOrMissingParameterError)
     }

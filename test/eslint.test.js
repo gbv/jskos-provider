@@ -10,12 +10,11 @@ const results = await eslint.lintFiles([
 describe("ESLint Errors", () => {
 
   results.forEach(result => {
-    it(result.filePath, (done) => {
+    it(result.filePath, () => {
       assert(
         result.errorCount === 0,
         "\n" + result.messages.map(m => `\t\t${m.line}:${m.column}\terror\t${m.message}\t${m.ruleId}`).join("\n"),
       )
-      done()
     })
   })
 
